@@ -1,0 +1,26 @@
+[
+  {
+    "name": "🏢 Բնակարան վաճառք",
+    "url": "https://www.list.am/category/60?n=1&crc=1&price1=15000&price2=60000&srt=3",
+    "min_area": 30,
+    "show_m2_price": true
+  },
+  {
+    "name": "🏡 Տուն վաճառք",
+    "url": "https://www.list.am/category/1386?n=1&crc=1&price1=15000&price2=60000&srt=3",
+    "min_area": 50,
+    "show_m2_price": true
+  },
+  {
+    "name": "🔑 Բնակարան վարձով",
+    "url": "https://www.list.am/category/56?n=1&crc=1&price1=100&price2=400&srt=3",
+    "min_area": 30,
+    "show_m2_price": false
+  },
+  {
+    "name": "🔑 Տուն վարձով",
+    "url": "https://www.list.am/category/1377?n=1&crc=1&price1=100&price2=400&srt=3",
+    "min_area": 40,
+    "show_m2_price": false
+  }
+]
