@@ -42,7 +42,10 @@ def get_chat_id():
     r = requests.get(f"{API}/getUpdates", timeout=30).json()
     chats = [u["message"]["chat"]["id"] for u in r.get("result", []) if "message" in u]
     if not chats:
-        sys.exit("Telegram-ում բաց արա նոր բոտը, սեղմիր Start, հետո նորից գործարկիր։")
+        me = requests.get(f"{API}/getMe", timeout=30).json()
+        name = (me.get("result") or {}).get("username", "?")
+        sys.exit(f"Token-ը պատկանում է @{name} բոտին, որին նոր հաղորդագրություն չկա։ "
+                 "Բաց արա հենց այդ բոտը Telegram-ում, գրիր /start, հետո նորից գործարկիր։")
     chat_id = str(chats[-1])
     open(CHAT_FILE, "w", encoding="utf-8").write(chat_id)
     return chat_id
