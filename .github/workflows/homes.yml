@@ -1,0 +1,40 @@
+name: Yerevan homes
+
+on:
+  schedule:
+    - cron: "15 * * * *"   # ամեն ժամ, :15-ին
+  workflow_dispatch:       # «Run workflow» կոճակը ձեռքով գործարկելու համար
+
+permissions:
+  contents: write          # որ կարողանա պահել seen_homes.json-ը
+
+concurrency:
+  group: homes-bot
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install curl_cffi beautifulsoup4
+
+      - run: python homes_bot.py
+        env:
+          HOME_TOKEN: ${{ secrets.HOME_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          QUIET: "1"
+
+      - name: Save seen ads
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add seen_homes.json chat_id.txt 2>/dev/null || true
+          git commit -m "Update seen homes" || echo "Փոփոխություն չկա"
+          git pull --rebase || true
+          git push
